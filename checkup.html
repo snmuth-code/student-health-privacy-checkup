@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Checkup | Student Health &amp; Privacy Checkup</title>
+  <meta name="description" content="A five-question privacy checkup for health-related apps and portals. Answers are not saved or sent anywhere.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Health &amp; Privacy Checkup</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="nav-cta" href="checkup.html" aria-current="page">Privacy checkup</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="checkup-wrap">
+    <div class="container narrow">
+      <h1 class="page-title">Privacy checkup</h1>
+
+      <div id="checkup-intro">
+        <p>
+          Think about the health-related apps and portals you use overall
+          (fitness apps, period trackers, telehealth portals). Answer five quick
+          questions. Choose “Not sure” anytime.
+        </p>
+        <p class="privacy-note">
+          Your answers stay on this page. Nothing is saved or sent anywhere,
+          and please don’t type personal health details.
+        </p>
+      </div>
+
+      <form id="checkup-form" novalidate>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <fieldset class="question" data-question="settings">
+          <legend>1. Have you looked at the privacy settings or permissions in these apps?</legend>
+          <label><input type="radio" name="settings" value="yes"> Yes</label>
+          <label><input type="radio" name="settings" value="no"> No</label>
+          <label><input type="radio" name="settings" value="unsure"> Not sure</label>
+          <p class="field-error" hidden>Please choose an answer.</p>
+        </fieldset>
+
+        <fieldset class="question" data-question="sharing">
+          <legend>2. Do you know whether these apps or portals share your data with other companies?</legend>
+          <label><input type="radio" name="sharing" value="yes"> Yes</label>
+          <label><input type="radio" name="sharing" value="no"> No</label>
+          <label><input type="radio" name="sharing" value="unsure"> Not sure</label>
+          <p class="field-error" hidden>Please choose an answer.</p>
+        </fieldset>
+
+        <fieldset class="question" data-question="deletion">
+          <legend>3. Do you know how to delete your data or account if you stop using one?</legend>
+          <label><input type="radio" name="deletion" value="yes"> Yes</label>
+          <label><input type="radio" name="deletion" value="no"> No</label>
+          <label><input type="radio" name="deletion" value="unsure"> Not sure</label>
+          <p class="field-error" hidden>Please choose an answer.</p>
+        </fieldset>
+
+        <fieldset class="question" data-question="security">
+          <legend>4. Do you use a strong, unique password (or two-step verification) for these accounts?</legend>
+          <label><input type="radio" name="security" value="yes"> Yes</label>
+          <label><input type="radio" name="security" value="no"> No</label>
+          <label><input type="radio" name="security" value="unsure"> Not sure</label>
+          <p class="field-error" hidden>Please choose an answer.</p>
+        </fieldset>
+
+        <fieldset class="question" data-question="shared">
+          <legend>5. Do you ever open these apps on shared devices or public Wi-Fi?</legend>
+          <label><input type="radio" name="shared" value="yes"> Yes</label>
+          <label><input type="radio" name="shared" value="no"> No</label>
+          <label><input type="radio" name="shared" value="unsure"> Not sure</label>
+          <p class="field-error" hidden>Please choose an answer.</p>
+        </fieldset>
+
+        <button type="submit" class="button">See my suggestions</button>
+      </form>
+
+      <!-- Results appear here after the form is submitted -->
+      <div id="results" class="results" hidden>
+        <h2 id="results-heading" tabindex="-1">Your suggestions</h2>
+        <ul id="results-list"></ul>
+        <p class="note">
+          These are general ideas, not medical or legal advice.
+          [Add a verified source for these suggestions here]
+        </p>
+        <div class="results-actions">
+          <button type="button" id="restart" class="button button-secondary">Restart the checkup</button>
+          <a href="index.html">Back to the guide</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Student project for educational purposes. Not medical or legal advice.
+        [Add your names, course, and semester here]
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
