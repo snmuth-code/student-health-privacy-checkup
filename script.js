@@ -50,6 +50,10 @@ const resultsList = document.getElementById("results-list");
 const restartButton = document.getElementById("restart");
 const questionBoxes = document.querySelectorAll(".question");
 
+const progressBar = document.getElementById("progress");
+const progressText = document.getElementById("progress-text");
+const resultsSummary = document.getElementById("results-summary");
+
 // ---------- 3. Helper functions ----------
 
 // Returns the selected value for a question, or null if nothing is selected.
@@ -58,8 +62,20 @@ function getAnswer(questionName) {
   return selected ? selected.value : null;
 }
 
+// counts how many questions have an answer and updates the progress bar.
+function updateProgress() {
+  let answered = 0;
+  questionBoxes.forEach((box) => {
+    if (getAnswer(box.dataset.question) !== null) {
+      answered++;
+    }
+  });
+  progressBar.value = answered;
+  progressText.textContent = `${answered} of ${questionBoxes.length} answered`;
+}
+
 // Checks that every question has an answer and shows messages if not.
-// Returns true when the form is complete.
+// returns true when the form is complete.
 function validateForm() {
   let firstMissing = null;
 
@@ -100,15 +116,22 @@ function buildSuggestions() {
     }
   });
 
-  // Keep only the first few so the page isn't overwhelming.
-  return suggestions.slice(0, MAX_SUGGESTIONS);
+  return suggestions;
 }
 
 // Displays the results and hides the form.
 function showResults(suggestions) {
   resultsList.innerHTML = "";
 
-  const items = suggestions.length > 0 ? suggestions : [ALL_GOOD_MESSAGE];
+  // Say how many areas came up, counted before trimming the list
+  resultsSummary.textContent =
+    suggestions.length === 0
+      ? "Nothing stood out in your answers."
+      : `${suggestions.length} of ${questionBoxes.length} areas could use a closer look.`;
+
+  // Keep only the first few so the page isn't overwhelming.
+  const shown = suggestions.slice(0, MAX_SUGGESTIONS);
+  const items = shown.length > 0 ? shown : [ALL_GOOD_MESSAGE];
   items.forEach((text) => {
     const li = document.createElement("li");
     li.textContent = text; // textContent is safe: it never runs HTML
@@ -124,6 +147,7 @@ function showResults(suggestions) {
 // Clears everything and shows the form again.
 function restart() {
   form.reset();
+  updateProgress();
   formError.hidden = true;
   questionBoxes.forEach((box) => {
     box.classList.remove("has-error");
@@ -143,5 +167,8 @@ form.addEventListener("submit", (event) => {
     showResults(buildSuggestions());
   }
 });
+
+// "change" fires whenever a radio button is picked, it bubbles up to the form
+form.addEventListener("change", updateProgress);
 
 restartButton.addEventListener("click", restart);
