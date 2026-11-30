@@ -121,21 +121,46 @@ a:hover { color: var(--accent-dark); }
   display: flex;
   flex-direction: column;
 }
-.card ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-.card li { margin-bottom: 0.5rem; }
-.finding { font-size: 0.97rem; }
-.source {
-  font-size: 0.9rem;
-  color: var(--muted);
-  background: var(--cream-dark);
-  border-left: 3px solid var(--teal);
-  padding: 0.5rem 0.75rem;
-  margin: auto 0 0; /* pushes sources to the bottom so cards line up */
-  overflow-wrap: anywhere;
-}
 
-/* ---------- Call-to-action band ---------- */
-.cta-band { background: var(--cream-dark); padding: 3.5rem 0; text-align: center; }
+/* ---------- Guide page ---------- */
+.page-header { padding: 3.5rem 0 1.5rem; }
+
+.topic {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1rem 2.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.topic h2 { font-size: 1.5rem; }
+
+.topic details { border-bottom: 1px solid var(--border); }
+.topic summary { cursor: pointer; font-weight: 600; padding: 0.8rem 0; }
+.topic details[open] summary { color: var(--accent); }
+.topic details > :not(summary) { margin-top: 0; }
+
+/* ---------- Home page path cards ---------- */
+.path-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.path-card:hover { border-color: var(--accent); }
+.path-card h3 { color: var(--accent); }
+.path-card p { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .topic { grid-template-columns: 1fr; }
+}
 
 /* ---------- Checkup page ---------- */
 .checkup-wrap { background: var(--cream-dark); padding: 3.5rem 0 4rem; }
