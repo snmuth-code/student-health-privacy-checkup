@@ -40,6 +40,10 @@
       </div>
 
       <form id="checkup-form" novalidate>
+        <div class="progress">
+          <label for="progress">Progress: <span id="progress-text">0 of 5 answered</span></label>
+          <progress id="progress" max="5" value="0">0 of 5 answered</progress>
+        </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
 
         <fieldset class="question" data-question="settings">
@@ -84,7 +88,7 @@
 
         <button type="submit" class="button">See my suggestions</button>
       </form>
-
+      <p id="results-summary" class="results-summary"></p>
       <!-- Results appear here after the form is submitted -->
       <div id="results" class="results" hidden>
         <h2 id="results-heading" tabindex="-1">Your suggestions</h2>
