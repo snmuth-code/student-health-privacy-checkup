@@ -6,20 +6,18 @@
   <title>Student Health &amp; Privacy Checkup</title>
   <meta name="description" content="A short educational guide to privacy questions for fitness apps, period trackers, and telehealth portals.">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <!-- No script.js on this page: the checkup lives on checkup.html -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">Health &amp; Privacy Checkup</a>
+      <a class="brand" href="index.html">Health &amp; Privacy Checkup</a>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="#fitness">Fitness apps</a></li>
-          <li><a href="#period">Period trackers</a></li>
-          <li><a href="#telehealth">Telehealth</a></li>
-          <li><a class="nav-cta" href="#checkup">Take the checkup</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-cta" href="checkup.html">Privacy checkup</a></li>
         </ul>
       </nav>
     </div>
@@ -27,7 +25,7 @@
 
   <main id="main">
     <!-- Intro -->
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="container">
         <p class="eyebrow">For students ages 18–24</p>
         <h1>Student Health &amp; Privacy Checkup</h1>
@@ -36,23 +34,29 @@
           practical questions to ask, then take a 5-question checkup for ideas
           you can act on.
         </p>
-        <a class="button" href="#checkup">Start the checkup</a>
+        <a class="button" href="checkup.html">Start the checkup</a>
         <p class="note">
           This site is educational only. It is not medical or legal advice.
         </p>
       </div>
     </section>
 
-    <!-- Category sections -->
+    <!-- Category cards: all three sit in one row on wide screens -->
     <section class="container section" aria-labelledby="categories-heading">
       <h2 id="categories-heading">Three places to look</h2>
 
       <div class="card-grid">
-        <article class="card" id="fitness">
+        <article class="card">
           <h3>Fitness &amp; wellness apps</h3>
           <p>
-            These apps may track things like activity, sleep, or location.
+            These apps may track things like heart rate, sleep, or location.
             Knowing what an app collects helps you decide what to share.
+          </p>
+          <p class="finding">
+            <strong>What research found:</strong> A 2021 study of five
+            fitness-band apps found that all five used advertising trackers, and
+            some asked for access to features like the microphone or phone calls
+            without a clear reason in their privacy policy.
           </p>
           <h4>Questions to ask</h4>
           <ul>
@@ -60,14 +64,24 @@
             <li>Does it need my location, contacts, or photos to work?</li>
             <li>Can I use it without linking other apps or accounts?</li>
           </ul>
-          <p class="source">[Add a verified source about fitness app privacy here]</p>
+          <p class="source">
+            Source: Ioannidou, I., &amp; Sklavos, N. (2021).
+            <a href="https://www.mdpi.com/2410-387X/5/4/29">On General Data Protection Regulation Vulnerabilities and Privacy Issues, for Wearable Devices and Fitness Tracking Applications</a>.
+            <em>Cryptography, 5</em>(4), 29.
+          </p>
         </article>
 
-        <article class="card" id="period">
+        <article class="card">
           <h3>Period trackers</h3>
           <p>
-            Cycle data can be personal. Check what the app stores, who it may be
-            shared with, and what controls you have.
+            Cycle data can be personal. Check what the app collects, who it may
+            be shared with, and what controls you have.
+          </p>
+          <p class="finding">
+            <strong>What research found:</strong> A 2024 survey of 183 U.S.
+            women found many were concerned about who could access their
+            period-tracking data, yet felt uninformed about how their apps
+            handle privacy.
           </p>
           <h4>Questions to ask</h4>
           <ul>
@@ -75,14 +89,25 @@
             <li>Does the app say whether data is shared with other companies?</li>
             <li>Can I export or delete my data, and how?</li>
           </ul>
-          <p class="source">[Add a verified source about period tracker privacy here]</p>
+          <p class="source">
+            Source: Cao, J., Laabadli, H., Mathis, C., Stern, R., &amp; Emami-Naeini, P. (2024).
+            <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642042">“I Deleted It After the Overturn of Roe v. Wade”: Understanding Women’s Privacy Concerns Toward Period-Tracking Apps in the Post Roe v. Wade Era</a>.
+            <em>CHI ’24</em>.
+          </p>
         </article>
 
-        <article class="card" id="telehealth">
+        <article class="card">
           <h3>Telehealth portals</h3>
           <p>
-            Portals can hold messages, appointments, and visit information.
-            Check how you sign in and who can see your account.
+            Telehealth lets you get care remotely, often through an online
+            portal or app. Like other health tools, it raises privacy and
+            security questions worth asking.
+          </p>
+          <p class="finding">
+            <strong>What research found:</strong> A 2023 review of 27 studies on
+            telehealth tools used during COVID-19 listed data privacy and
+            security among the issues reported, and recommended that designers
+            take them into account.
           </p>
           <h4>Questions to ask</h4>
           <ul>
@@ -90,83 +115,21 @@
             <li>What sign-in protections are available, such as two-step verification?</li>
             <li>Who do I contact with privacy questions about my account?</li>
           </ul>
-          <p class="source">[Add a verified source about telehealth portal privacy here]</p>
+          <p class="source">
+            Source: Tukur, M., Saad, G., AlShagathrh, F. M., Househ, M., &amp; Agus, M. (2023).
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10407386/">Telehealth interventions during COVID-19 pandemic: a scoping review of applications, challenges, privacy and security issues</a>.
+            <em>BMJ Health &amp; Care Informatics, 30</em>(1), e100676.
+          </p>
         </article>
       </div>
     </section>
 
-    <!-- Checkup -->
-    <section class="checkup-wrap" id="checkup" aria-labelledby="checkup-heading">
+    <!-- Call to action -->
+    <section class="cta-band">
       <div class="container narrow">
-        <h2 id="checkup-heading">Privacy checkup</h2>
-
-        <div id="checkup-intro">
-          <p>
-            Think about the health-related apps and portals you use overall.
-            Answer five quick questions. Choose “Not sure” anytime.
-          </p>
-          <p class="privacy-note">
-            Your answers stay on this page. Nothing is saved or sent anywhere,
-            and please don’t type personal health details.
-          </p>
-        </div>
-
-        <form id="checkup-form" novalidate>
-          <p id="form-error" class="form-error" role="alert" hidden></p>
-
-          <fieldset class="question" data-question="settings">
-            <legend>1. Have you looked at the privacy settings or permissions in these apps?</legend>
-            <label><input type="radio" name="settings" value="yes"> Yes</label>
-            <label><input type="radio" name="settings" value="no"> No</label>
-            <label><input type="radio" name="settings" value="unsure"> Not sure</label>
-            <p class="field-error" hidden>Please choose an answer.</p>
-          </fieldset>
-
-          <fieldset class="question" data-question="sharing">
-            <legend>2. Do you know whether these apps or portals share your data with other companies?</legend>
-            <label><input type="radio" name="sharing" value="yes"> Yes</label>
-            <label><input type="radio" name="sharing" value="no"> No</label>
-            <label><input type="radio" name="sharing" value="unsure"> Not sure</label>
-            <p class="field-error" hidden>Please choose an answer.</p>
-          </fieldset>
-
-          <fieldset class="question" data-question="deletion">
-            <legend>3. Do you know how to delete your data or account if you stop using one?</legend>
-            <label><input type="radio" name="deletion" value="yes"> Yes</label>
-            <label><input type="radio" name="deletion" value="no"> No</label>
-            <label><input type="radio" name="deletion" value="unsure"> Not sure</label>
-            <p class="field-error" hidden>Please choose an answer.</p>
-          </fieldset>
-
-          <fieldset class="question" data-question="security">
-            <legend>4. Do you use a strong, unique password (or two-step verification) for these accounts?</legend>
-            <label><input type="radio" name="security" value="yes"> Yes</label>
-            <label><input type="radio" name="security" value="no"> No</label>
-            <label><input type="radio" name="security" value="unsure"> Not sure</label>
-            <p class="field-error" hidden>Please choose an answer.</p>
-          </fieldset>
-
-          <fieldset class="question" data-question="shared">
-            <legend>5. Do you ever open these apps on shared devices or public Wi-Fi?</legend>
-            <label><input type="radio" name="shared" value="yes"> Yes</label>
-            <label><input type="radio" name="shared" value="no"> No</label>
-            <label><input type="radio" name="shared" value="unsure"> Not sure</label>
-            <p class="field-error" hidden>Please choose an answer.</p>
-          </fieldset>
-
-          <button type="submit" class="button">See my suggestions</button>
-        </form>
-
-        <!-- Results appear here after the form is submitted -->
-        <div id="results" class="results" hidden>
-          <h3 id="results-heading" tabindex="-1">Your suggestions</h3>
-          <ul id="results-list"></ul>
-          <p class="note">
-            These are general ideas, not medical or legal advice.
-            [Add a verified source for these suggestions here]
-          </p>
-          <button type="button" id="restart" class="button button-secondary">Restart the checkup</button>
-        </div>
+        <h2>Ready for a quick check?</h2>
+        <p>Five questions, a few practical suggestions, and nothing is saved.</p>
+        <a class="button" href="checkup.html">Take the privacy checkup</a>
       </div>
     </section>
   </main>
