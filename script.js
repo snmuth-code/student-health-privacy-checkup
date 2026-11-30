@@ -1,8 +1,8 @@
 // Runs the 5-question checkup. Nothing is saved or sent anywhere.
 
 // ---------- 1. Recommendation rules (edit these!) ----------
-// Each rule says: "If the answer to `question` is one of the `triggers`,
-// show this `text`." Question names match the `name` attributes in index.html.
+// Each rule says: "If the answer to `question` is one of the `triggers`, show this `text`." 
+// Question names match the `name` attributes in index.html.
 // Answer values are "yes", "no", or "unsure".
 const RULES = [
   {
