@@ -13,7 +13,7 @@ const RULES = [
   {
     question: "sharing",
     triggers: ["no", "unsure"],
-    text: "Look for the privacy policy or data-sharing settings in each app or portal, and see whether sharing with other companies is described. [Add a verified source about data sharing here]"
+    text: "Look for the privacy policy or data-sharing settings in each app or portal, and see whether sharing with other companies is described."
   },
   {
     question: "deletion",
