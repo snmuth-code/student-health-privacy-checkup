@@ -15,6 +15,8 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+html { scroll-padding-top: 5rem; }
+
 body {
   margin: 0;
   background: var(--cream);
@@ -178,27 +180,42 @@ a:hover { color: var(--accent-dark); }
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 1.5rem 0.75rem;
   margin: 0 0 1.25rem;
+  min-width: 0; /* stops long text from stretching a fieldset */
 }
-.question legend { font-weight: 600; padding: 0 0.5rem; margin-left: -0.5rem; }
+/* A floated legend sits INSIDE the card instead of on its top border,
+   so long questions can wrap onto two lines without being cut off. */
+.question legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+}
+.question legend + label { clear: both; } /* first answer starts below the legend */
+
+/* Answers are pill buttons that sit side by side and wrap on small screens */
 .question label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.5rem;
-  border-radius: 8px;
+  gap: 0.5rem;
+  margin: 0 0.6rem 0.6rem 0;
+  padding: 0.55rem 1.1rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
   cursor: pointer;
 }
-.question label:hover { background: var(--cream); }
-.question label:focus-within { outline: 3px solid var(--teal); outline-offset: 1px; }
-.question input[type="radio"] { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
-
+.question label:hover { border-color: var(--accent); }
+.question label:focus-within { outline: 3px solid var(--teal); outline-offset: 2px; }
+.question input[type="radio"] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
 /* Highlight the answer that is currently selected */
 .question label:has(input:checked) {
   background: #fdecee;
-  box-shadow: inset 0 0 0 2px var(--accent);
-  font-weight: 600; }
+  border-color: var(--accent);
+  font-weight: 600;
+}
 
 .progress { margin-bottom: 1.25rem; }
 .progress label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
@@ -222,6 +239,7 @@ a:hover { color: var(--accent-dark); }
   border-top: 4px solid var(--teal);
   border-radius: var(--radius);
   padding: 1.5rem;
+  margin-top: 1.5rem;
 }
 .results ul { padding-left: 1.2rem; }
 .results li { margin-bottom: 0.9rem; }
@@ -239,5 +257,6 @@ a:hover { color: var(--accent-dark); }
   .section { padding: 3rem 0; }
   .checkup-wrap { padding: 2.5rem 0 3rem; }
   .hero { padding: 3rem 0 2.5rem; }
-  .question { padding: 1rem; }
+  .question { padding: 1rem 1rem 0.5rem; }
+  .question label { padding: 0.5rem 0.8rem; margin-right: 0.4rem; }
 }
